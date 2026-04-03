@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Étoile | Artisanal Cafe</title>
+    <meta name="description" content="An elegant artisanal cafe serving premium coffee and fresh pastries.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">L'Étoile</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#visit">Visit</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <!-- Hero Background dynamically set or use img -->
+        <div class="hero-bg">
+            <img src="assets/hero_cafe_ambiance_1775100631206.png" alt="Elegant Cafe Interior" class="hero-img">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="fade-in-up delay-1">Awaken Your Senses</h1>
+            <p class="fade-in-up delay-2">Experience the art of fine coffee in an atmosphere of refined elegance.</p>
+            <a href="#menu" class="btn-primary fade-in-up delay-3">View Our Menu</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="menu" class="menu-section">
+            <div class="section-heading">
+                <h2>Our Curated Menu</h2>
+                <div class="divider"></div>
+                <p>Meticulously crafted beverages and patisseries.</p>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Coffee Card -->
+                <div class="menu-card reveal">
+                    <div class="menu-img-container">
+                        <img src="assets/latte_art_1775100647362.png" alt="Artisan Cappuccino" loading="lazy">
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Artisanal Lattes</h3>
+                        <p>Rich espresso layered with velvety micro-foam, roasted locally from single-origin beans.</p>
+                        <span class="price">$5.50</span>
+                    </div>
+                </div>
+
+                <!-- Pastry Card -->
+                <div class="menu-card reveal">
+                    <div class="menu-img-container">
+                        <img src="assets/elegant_pastry_1775100685955.png" alt="Fresh Crossiant" loading="lazy">
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>Viennoiserie</h3>
+                        <p>Buttery, flakey, and baked fresh daily in-house using premium French butter.</p>
+                        <span class="price">$4.75</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Menu List -->
+            <div class="detailed-menu reveal">
+                <div class="menu-category">
+                    <h3>Brewed Awakenings</h3>
+                    <ul>
+                        <li>
+                            <div class="menu-item-header">
+                                <span class="item-name">Espresso Con Panna</span>
+                                <span class="item-prices">$4.00</span>
+                            </div>
+                            <div class="item-desc">Double shot espresso topped with softly whipped cream</div>
+                        </li>
+                        <li>
+                            <div class="menu-item-header">
+                                <span class="item-name">Vanilla Bean Pour-Over</span>
+                                <span class="item-prices">$6.00</span>
+                            </div>
+                            <div class="item-desc">Ethiopean beans slow-brewed with fresh Madagascar vanilla</div>
+                        </li>
+                        <li>
+                            <div class="menu-item-header">
+                                <span class="item-name">Noir Mocha</span>
+                                <span class="item-prices">$5.75</span>
+                            </div>
+                            <div class="item-desc">Dark artisan cocoa melted smoothly into our signature espresso</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="about-content reveal">
+                <h2>A Symphony of Taste</h2>
+                <div class="divider"></div>
+                <p>At L'Étoile, we believe that coffee is more than just a drink—it’s an experience. Nestled in the heart of the city, our cafe is a sanctuary of peace, where modern aesthetics meet traditional cafe culture. Every bean is carefully selected, and every pastry is an homage to French baking mastery.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer id="visit">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>L'Étoile</h2>
+                <p>Your daily luxury.</p>
+            </div>
+            <div class="footer-info">
+                <div class="column">
+                    <h4>Location</h4>
+                    <p>123 Premiere Avenue<br>Elegance District, NY</p>
+                </div>
+                <div class="column">
+                    <h4>Hours</h4>
+                    <p>Mon - Fri: 7am - 7pm<br>Sat - Sun: 8am - 8pm</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 L'Étoile Artisan Cafe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: "0px",
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

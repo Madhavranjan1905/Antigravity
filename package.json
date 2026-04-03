@@ -1,0 +1,13 @@
+{
+  "name": "containerized-app",
+  "version": "1.0.0",
+  "description": "A simple Node.js application for Docker containerization demo",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
